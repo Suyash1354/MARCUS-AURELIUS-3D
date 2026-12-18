@@ -17,10 +17,10 @@ const MODEL_WIDTH = 5.5;
 const FIT_WIDTH = 0.85;
 const MOBILE_Y = -0.3;
 const MOBILE_MAX = 768;
+useGLTF.preload("/marcus_aurelius.min.glb");
 
 const Experice = () => {
-  const { scene } = useGLTF("/marcus_aurelius.glb");
-
+const { scene } = useGLTF("/marcus_aurelius.min.glb");
   const viewportWidth = useThree((s) => s.viewport.width);
   const canvasWidth = useThree((s) => s.size.width);
 
