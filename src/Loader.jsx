@@ -86,7 +86,7 @@ const Loader = () => {
         done ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <p className="font-['Anton',sans-serif] text-[clamp(56px,14vw,160px)] uppercase leading-none text-[#C9A04E]">
+      <p className="font-['Anton',sans-serif] text-[clamp(56px,14vw,160px)] uppercase leading-none text-[#FFFFFF]">
         {Math.round(shown)}%
       </p>
 
