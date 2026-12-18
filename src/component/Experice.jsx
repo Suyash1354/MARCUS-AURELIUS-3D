@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useThree } from "@react-three/fiber";
@@ -28,6 +28,15 @@ const { scene } = useGLTF("/marcus_aurelius.min.glb");
 
   const fit = Math.min(1, (viewportWidth * FIT_WIDTH) / MODEL_WIDTH);
   const scale = BASE_SCALE * fit;
+
+  const controlsRef = useRef();
+
+// OrbitControls sets touch-action to "none", which blocks page scroll on phones.
+// "pan-y" lets vertical swipes scroll the page and sends horizontal drags to the 3D model.
+useEffect(() => {
+  const el = controlsRef.current?.domElement;
+  if (el) el.style.touchAction = "pan-y";
+});
 
   useEffect(() => {
     const cache = new Map();
@@ -72,16 +81,15 @@ const { scene } = useGLTF("/marcus_aurelius.min.glb");
 
   return (
     <>
-      <OrbitControls
-        enabled={!isMobile}
-        enablePan={false}
-        enableZoom={false}
-        minAzimuthAngle={-Math.PI / 2}
-        maxAzimuthAngle={Math.PI / 2}
-        minPolarAngle={Math.PI / 2}
-        maxPolarAngle={Math.PI / 2}
-      />
-
+     <OrbitControls
+  ref={controlsRef}
+  enablePan={false}
+  enableZoom={false}
+  minAzimuthAngle={-Math.PI / 2}
+  maxAzimuthAngle={Math.PI / 2}
+  minPolarAngle={Math.PI / 2}
+  maxPolarAngle={Math.PI / 2}
+/>
       {/* Ambient */}
       <ambientLight intensity={0.04} color="#ffffff" />
 
